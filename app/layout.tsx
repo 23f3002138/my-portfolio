@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 export const metadata: Metadata = {
   title: 'Yaswanth Vaddi | Data Science & Software Portfolio',
   description:
-    'Portfolio of Yaswanth Vaddi, IIT Madras BS Data Science student: motion-tracking rehab games, Flask and Vue web apps, machine learning and business analytics.',
+    'Portfolio of Yaswanth Vaddi, BSc Programming and Data Science graduate (IIT Madras) and B.Tech Mechanical Engineering student (JNTU Hyderabad): motion-tracking rehab games, Flask and Vue web apps, machine learning and business analytics.',
   authors: [{ name: 'Yaswanth Vaddi' }],
   openGraph: {
     title: 'Yaswanth Vaddi | Portfolio',

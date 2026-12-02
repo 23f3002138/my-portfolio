@@ -12,10 +12,10 @@ export default function GroupProject() {
     <section id="team" className="px-5 py-24 sm:py-32 bg-bg-alt border-y border-line">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
-          eyebrow="Team project"
+          eyebrow="Teamwork"
           title={
             <>
-              Working in a <span className="text-gradient">team</span>
+              Team project
             </>
           }
           intro="A team project for the IIT Madras Software Engineering course. Below is the part I worked on, taken from my own commits."

@@ -1,6 +1,6 @@
 # Yaswanth Vaddi · Portfolio
 
-Personal portfolio site for Yaswanth Vaddi, a student in the IIT Madras BS in Data Science & Applications with a Mechanical Engineering background. It shows my projects, my part in a team project, my skills, a resume slot and contact details.
+Personal portfolio site for Yaswanth Vaddi, a BSc Programming and Data Science graduate from IIT Madras (2023–2026) and a final-year B.Tech Mechanical Engineering student at JNTU Hyderabad (2023–2027). It shows my projects, my part in a team project, my skills, a resume slot and contact details.
 
 Built with **Next.js (App Router, static export)**, **TypeScript**, **Tailwind CSS v4** and **Framer Motion**. Light and dark themes (follows the system, with a toggle), scroll-reveal animations, a cursor spotlight on cards, and it respects `prefers-reduced-motion`.
 

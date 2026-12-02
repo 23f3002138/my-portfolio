@@ -24,13 +24,13 @@ export default function ContactSection() {
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">Contact</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="text-4xl sm:text-6xl font-bold tracking-tight">
-            Let&apos;s <span className="text-gradient">talk</span>.
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">
+            Get in touch
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-5 text-muted text-lg leading-relaxed">
-            Open to internships, project collaborations and questions about any of the work above.
+            I am looking for full-time roles and internships. Feel free to email me.
           </p>
         </Reveal>
 
