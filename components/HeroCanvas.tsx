@@ -30,13 +30,13 @@ export default function HeroCanvas() {
     };
     resize();
 
-    const count = Math.min(Math.floor(w / 24), 70);
+    const count = Math.min(Math.floor(w / 45), 34);
     const nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.8 + 1.4,
+      r: Math.random() * 1.2 + 1.1,
     }));
 
     const rgb = () => {
@@ -56,15 +56,15 @@ export default function HeroCanvas() {
           if (a.x < 0 || a.x > w) a.vx *= -1;
           if (a.y < 0 || a.y > h) a.vy *= -1;
         }
-        ctx.fillStyle = `rgba(${c},0.85)`;
+        ctx.fillStyle = `rgba(${c},0.5)`;
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 140) {
-            ctx.strokeStyle = `rgba(${c},${0.38 * (1 - d / 140)})`;
+          if (d < 120) {
+            ctx.strokeStyle = `rgba(${c},${0.16 * (1 - d / 120)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -74,8 +74,8 @@ export default function HeroCanvas() {
         }
         const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
         if (md < 220) {
-          ctx.strokeStyle = `rgba(${c},${0.85 * (1 - md / 220)})`;
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = `rgba(${c},${0.6 * (1 - md / 220)})`;
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
