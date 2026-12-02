@@ -20,6 +20,10 @@ export interface Project {
   flow?: ArchitectureNode[];
   highlight?: { label: string; value: string };
   github: string;
+  /** Live demo URL (only for apps that are deployed). */
+  demo?: string;
+  /** Label for the GitHub button, e.g. 'Notebooks & reports'. */
+  githubLabel?: string;
   accent: Accent;
   note?: string;
 }
@@ -75,6 +79,7 @@ export const PROJECTS: Project[] = [
       { title: 'Redis + Celery', sub: 'Beat schedules · workers' },
     ],
     github: 'https://github.com/23f3002138/Hospital_Management_App_V2_23f3002138',
+    demo: 'https://hospital-management-yaswanth.vercel.app',
     accent: 'emerald',
   },
   {
@@ -93,6 +98,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Python', 'Flask', 'Flask-SQLAlchemy', 'Flask-Login', 'Flask-Migrate', 'Jinja2', 'SQLite', 'HTML/CSS'],
     github: 'https://github.com/23f3002138/quiz_master_23f3002138',
+    demo: 'https://quiz-master-yaswanth.vercel.app',
     accent: 'violet',
   },
   {
@@ -112,6 +118,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Statsmodels', 'Jupyter', 'Excel'],
     github: 'https://github.com/23f3002138/BDM-Capstone-Data-Analysis',
+    githubLabel: 'Notebooks & reports',
     accent: 'amber',
   },
   {
@@ -131,6 +138,7 @@ export const PROJECTS: Project[] = [
     stack: ['Python', 'Pandas', 'NumPy', 'LightGBM', 'CatBoost', 'scikit-learn', 'Matplotlib', 'Kaggle'],
     highlight: { label: 'Leaderboard score', value: '0.27' },
     github: 'https://github.com/23f3002138/cinema-audience-forecasting',
+    githubLabel: 'Notebook',
     accent: 'rose',
   },
 ];

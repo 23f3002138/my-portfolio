@@ -15,10 +15,12 @@ Markerless motion-tracking rehab system that turns physiotherapy exercises into 
 ### Hospital Management System V2 · [Hospital_Management_App_V2_23f3002138](https://github.com/23f3002138/Hospital_Management_App_V2_23f3002138)
 Role-based hospital app for admins, doctors and patients. A Vue 3 SPA talks to a Flask REST API secured with JWT. Celery workers with a Redis broker send daily appointment reminders and monthly doctor reports (Celery Beat), and build patients' treatment-history exports in the background.
 **Stack:** Vue 3, Vue Router, Vuex, Bootstrap 5, Flask, Flask-SQLAlchemy, Flask-JWT-Extended, Celery, Redis, xhtml2pdf.
+**Live demo:** https://hospital-management-yaswanth.vercel.app
 
 ### Quiz Master · [quiz_master_23f3002138](https://github.com/23f3002138/quiz_master_23f3002138)
 Flask quiz platform. Admins manage subjects → chapters → quizzes → questions and users; users take quizzes, get scored immediately and review their past attempts.
 **Stack:** Flask, Flask-SQLAlchemy, Flask-Login, Flask-Migrate, Jinja2, SQLite.
+**Live demo:** https://quiz-master-yaswanth.vercel.app
 
 ### BDM Capstone: Business Data Analysis · [BDM-Capstone-Data-Analysis](https://github.com/23f3002138/BDM-Capstone-Data-Analysis)
 Business Data Management capstone on historical sales data: RFM customer segmentation, ABC product classification, SARIMA and Holt demand forecasting, product profitability and pricing/cost scenario modelling.
