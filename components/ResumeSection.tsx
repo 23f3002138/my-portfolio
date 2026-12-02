@@ -18,9 +18,9 @@ export default function ResumeSection() {
             <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-xl">
                 <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">Resume</p>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">The one-page version</h2>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">My resume</h2>
                 <p className="mt-4 text-muted leading-relaxed">
-                  Education, projects and skills on a single page, for recruiters and applications.
+                  My education, projects and skills on one page.
                 </p>
               </div>
 

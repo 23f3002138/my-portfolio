@@ -14,10 +14,10 @@ export default function About() {
           eyebrow="Skills & stack"
           title={
             <>
-              Tools I <span className="text-gradient">use</span>
+              Tools I have used
             </>
           }
-          intro="Everything here appears in at least one of the projects on this page."
+          intro="Tools I have used in the projects on this page."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SKILLS.map((g, gi) => (

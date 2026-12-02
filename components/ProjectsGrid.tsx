@@ -14,13 +14,13 @@ export default function ProjectsGrid() {
     <section id="projects" className="px-5 py-24 sm:py-32">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
-          eyebrow="Selected work"
+          eyebrow="Projects"
           title={
             <>
-              Projects I <span className="text-gradient">built</span>
+              Things I have worked on
             </>
           }
-          intro="From computer vision to forecasting. Every card links to the source on GitHub; open one for the details."
+          intro="Open a project to see what I built and how. The code for each one is on GitHub."
         />
         <div className="grid md:grid-cols-2 gap-5">
           {PROJECTS.map((p, i) => (

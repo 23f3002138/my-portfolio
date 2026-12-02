@@ -59,13 +59,13 @@ export default function ProjectDetailModal({ project, onClose }: { project: Proj
 
               {project.flow && (
                 <div>
-                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted mb-3">How it fits together</h3>
+                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted mb-3">How it works</h3>
                   <ArchitectureDiagram flow={project.flow} accent={project.accent} />
                 </div>
               )}
 
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-widest text-muted mb-3">Key features</h3>
+                <h3 className="text-xs font-mono uppercase tracking-widest text-muted mb-3">What I built</h3>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {project.features.map((f) => (
                     <div key={f.title} className="p-4 rounded-2xl border border-line bg-bg-alt">
@@ -80,7 +80,7 @@ export default function ProjectDetailModal({ project, onClose }: { project: Proj
               </div>
 
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-widest text-muted mb-3">Stack</h3>
+                <h3 className="text-xs font-mono uppercase tracking-widest text-muted mb-3">Tech used</h3>
                 <ul className="flex flex-wrap gap-1.5">
                   {project.stack.map((t) => (
                     <li key={t} className="px-2.5 py-1 rounded-md text-xs font-mono border border-line bg-bg-alt">
