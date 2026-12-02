@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import Reveal from './Reveal';
+import DecodeText from './DecodeText';
 
 const EMAIL = '23f3002138@ds.study.iitm.ac.in';
 
@@ -21,7 +22,7 @@ export default function ContactSection() {
     <section id="contact" className="px-5 py-24 sm:py-36">
       <div className="max-w-3xl mx-auto text-center">
         <Reveal>
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">Contact</p>
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3"><DecodeText text="Contact" /></p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">

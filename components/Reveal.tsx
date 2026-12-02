@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
+import DecodeText from './DecodeText';
 
 // Fades and lifts its children into view once, as they scroll in.
 export default function Reveal({
@@ -33,7 +34,7 @@ export function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; tit
   return (
     <div className="max-w-2xl mb-12">
       <Reveal>
-        <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">{eyebrow}</p>
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3"><DecodeText text={eyebrow} /></p>
       </Reveal>
       <Reveal delay={0.05}>
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{title}</h2>
