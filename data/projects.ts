@@ -57,6 +57,46 @@ export const PROJECTS: Project[] = [
     note: 'Research and patient-engagement tool, not a certified medical device.',
   },
   {
+    id: 'cinema-forecasting',
+    title: 'Cinema Audience Forecasting',
+    tagline: 'Kaggle competition: predict visitors per theatre per day',
+    category: 'Machine learning',
+    summary:
+      'Merges booking, theatre and calendar data from several sources and engineers lag, rolling-window and booking-trend features to forecast cinema attendance with gradient-boosted models.',
+    overview:
+      'Built for a Kaggle forecasting competition. Eight CSVs (online and POS bookings, visits, theatre metadata, ID mappings, calendar info) are cleaned and joined, then date, day-of-week, lag, rolling-statistic and theatre-level history features feed LightGBM, CatBoost and Random Forest models evaluated on the competition metric.',
+    features: [
+      { title: 'Multi-source merge', detail: 'Booking, visit, theatre and date tables joined into one time-series dataset.' },
+      { title: 'Temporal features', detail: 'Lag features, rolling statistics, booking trends and theatre-level history.' },
+      { title: 'Model comparison', detail: 'LightGBM, CatBoost and Random Forest tested against the leaderboard.' },
+    ],
+    stack: ['Python', 'Pandas', 'NumPy', 'LightGBM', 'CatBoost', 'scikit-learn', 'Matplotlib', 'Kaggle'],
+    highlight: { label: 'Leaderboard score', value: '0.27' },
+    github: 'https://github.com/23f3002138/cinema-audience-forecasting',
+    githubLabel: 'Notebook',
+    accent: 'rose',
+  },
+  {
+    id: 'bdm-capstone',
+    title: 'BDM Capstone: Business Data Analysis',
+    tagline: 'Segmentation, forecasting and profitability on real sales data',
+    category: 'Data analytics',
+    summary:
+      'Business Data Management capstone: RFM customer segmentation, ABC product classification, SARIMA and Holt demand forecasting, and margin scenario modelling on historical sales data.',
+    overview:
+      'The project tackles three business problems in three notebooks: segmenting customers by purchasing behaviour, forecasting demand to plan inventory, and analysing product-level profitability. The workflow runs from cleaning and EDA through RFM analysis, demand analysis, time-series forecasting, ABC classification, profitability analysis and pricing/cost scenarios, with proposal, mid-term and final reports.',
+    features: [
+      { title: 'RFM segmentation', detail: 'Recency, frequency and monetary scores group customers into actionable segments.' },
+      { title: 'Demand forecasting', detail: 'SARIMA and Holt linear-trend models for future demand.' },
+      { title: 'ABC classification', detail: 'Products ranked by contribution to prioritise inventory.' },
+      { title: 'Scenario modelling', detail: 'Impact of pricing and cost changes on product margins.' },
+    ],
+    stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Statsmodels', 'Jupyter', 'Excel'],
+    github: 'https://github.com/23f3002138/BDM-Capstone-Data-Analysis',
+    githubLabel: 'Notebooks & reports',
+    accent: 'amber',
+  },
+  {
     id: 'hospital-management-v2',
     title: 'Hospital Management System V2',
     tagline: 'Vue 3 SPA + Flask REST API with Celery jobs',
@@ -100,46 +140,6 @@ export const PROJECTS: Project[] = [
     github: 'https://github.com/23f3002138/quiz_master_23f3002138',
     demo: 'https://quiz-master-yaswanth.vercel.app',
     accent: 'violet',
-  },
-  {
-    id: 'bdm-capstone',
-    title: 'BDM Capstone: Business Data Analysis',
-    tagline: 'Segmentation, forecasting and profitability on real sales data',
-    category: 'Data analytics',
-    summary:
-      'Business Data Management capstone: RFM customer segmentation, ABC product classification, SARIMA and Holt demand forecasting, and margin scenario modelling on historical sales data.',
-    overview:
-      'The project tackles three business problems in three notebooks: segmenting customers by purchasing behaviour, forecasting demand to plan inventory, and analysing product-level profitability. The workflow runs from cleaning and EDA through RFM analysis, demand analysis, time-series forecasting, ABC classification, profitability analysis and pricing/cost scenarios, with proposal, mid-term and final reports.',
-    features: [
-      { title: 'RFM segmentation', detail: 'Recency, frequency and monetary scores group customers into actionable segments.' },
-      { title: 'Demand forecasting', detail: 'SARIMA and Holt linear-trend models for future demand.' },
-      { title: 'ABC classification', detail: 'Products ranked by contribution to prioritise inventory.' },
-      { title: 'Scenario modelling', detail: 'Impact of pricing and cost changes on product margins.' },
-    ],
-    stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Statsmodels', 'Jupyter', 'Excel'],
-    github: 'https://github.com/23f3002138/BDM-Capstone-Data-Analysis',
-    githubLabel: 'Notebooks & reports',
-    accent: 'amber',
-  },
-  {
-    id: 'cinema-forecasting',
-    title: 'Cinema Audience Forecasting',
-    tagline: 'Kaggle competition: predict visitors per theatre per day',
-    category: 'Machine learning',
-    summary:
-      'Merges booking, theatre and calendar data from several sources and engineers lag, rolling-window and booking-trend features to forecast cinema attendance with gradient-boosted models.',
-    overview:
-      'Built for a Kaggle forecasting competition. Eight CSVs (online and POS bookings, visits, theatre metadata, ID mappings, calendar info) are cleaned and joined, then date, day-of-week, lag, rolling-statistic and theatre-level history features feed LightGBM, CatBoost and Random Forest models evaluated on the competition metric.',
-    features: [
-      { title: 'Multi-source merge', detail: 'Booking, visit, theatre and date tables joined into one time-series dataset.' },
-      { title: 'Temporal features', detail: 'Lag features, rolling statistics, booking trends and theatre-level history.' },
-      { title: 'Model comparison', detail: 'LightGBM, CatBoost and Random Forest tested against the leaderboard.' },
-    ],
-    stack: ['Python', 'Pandas', 'NumPy', 'LightGBM', 'CatBoost', 'scikit-learn', 'Matplotlib', 'Kaggle'],
-    highlight: { label: 'Leaderboard score', value: '0.27' },
-    github: 'https://github.com/23f3002138/cinema-audience-forecasting',
-    githubLabel: 'Notebook',
-    accent: 'rose',
   },
 ];
 
