@@ -2,140 +2,116 @@
 
 import { useEffect, useRef } from 'react';
 
+// Drifting node network behind the hero. Reads the accent colour from CSS so it
+// follows the light/dark theme; pauses when off-screen; static if reduced motion.
 export default function HeroCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let visible = true;
+    const mouse = { x: -9999, y: -9999 };
 
-    // Check prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = r.width;
+      h = r.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    resize();
 
-    window.addEventListener('resize', handleResize);
-
-    const mouse = { x: width / 2, y: height / 2 };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    // Grid Nodes Configuration
-    const numNodes = Math.min(Math.floor(width / 35), 45);
-    const nodes = Array.from({ length: numNodes }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 1.8 + 1,
+    const count = Math.min(Math.floor(w / 28), 55);
+    const nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.8,
     }));
 
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
+    const rgb = () => {
+      const hex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22d3ee';
+      const n = parseInt(hex.replace('#', ''), 16);
+      return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+    };
 
-      // Draw subtle background grid
-      const gridSize = 60;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
-      ctx.lineWidth = 1;
-
-      for (let x = 0; x < width; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
-      }
-
-      for (let y = 0; y < height; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
-      }
-
-      // Update and draw nodes
+    const draw = () => {
+      const c = rgb();
+      ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-
-        if (!prefersReducedMotion) {
-          node.x += node.vx;
-          node.y += node.vy;
-
-          if (node.x < 0 || node.x > width) node.vx *= -1;
-          if (node.y < 0 || node.y > height) node.vy *= -1;
+        const a = nodes[i];
+        if (!reduce) {
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
         }
-
-        // Draw node
-        ctx.fillStyle = 'rgba(6, 182, 212, 0.4)';
+        ctx.fillStyle = `rgba(${c},0.55)`;
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
-
-        // Connect nearby nodes
         for (let j = i + 1; j < nodes.length; j++) {
-          const other = nodes[j];
-          const dx = other.x - node.x;
-          const dy = other.y - node.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 140) {
-            ctx.strokeStyle = `rgba(6, 182, 212, ${0.15 * (1 - dist / 140)})`;
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(${c},${0.18 * (1 - d / 130)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
-            ctx.moveTo(node.x, node.y);
-            ctx.lineTo(other.x, other.y);
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
             ctx.stroke();
           }
         }
-
-        // Mouse interaction connection
-        const mdx = mouse.x - node.x;
-        const mdy = mouse.y - node.y;
-        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-
-        if (mdist < 180) {
-          ctx.strokeStyle = `rgba(59, 130, 246, ${0.25 * (1 - mdist / 180)})`;
-          ctx.lineWidth = 1;
+        const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
+        if (md < 170) {
+          ctx.strokeStyle = `rgba(${c},${0.35 * (1 - md / 170)})`;
           ctx.beginPath();
-          ctx.moveTo(node.x, node.y);
+          ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
       }
-
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(render);
-      }
+      if (!reduce && visible) raf = requestAnimationFrame(draw);
     };
 
-    render();
+    const onMove = (e: MouseEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      const was = visible;
+      visible = entry.isIntersecting;
+      if (visible && !was && !reduce) raf = requestAnimationFrame(draw);
+    });
+    io.observe(canvas);
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', onMove);
+    draw();
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', onMove);
     };
   }, []);
 
   return (
     <canvas
-      ref={canvasRef}
-      className="absolute inset-0 pointer-events-none z-0 opacity-80"
+      ref={ref}
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
     />
   );
 }

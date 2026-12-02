@@ -1,75 +1,39 @@
 'use client';
 
-import { ArchitectureNode } from '@/data/projects';
-import { ArrowRight, Cpu, Server, Database, Activity, Mail, FileSpreadsheet, Sparkles } from 'lucide-react';
+import { Fragment } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import type { ArchitectureNode } from '@/data/projects';
 
-interface ArchitectureDiagramProps {
-  flow: ArchitectureNode[];
-  accentColor?: 'cyan' | 'emerald' | 'violet' | 'amber' | 'rose' | 'indigo';
-}
+export const ACCENT: Record<string, { text: string; soft: string; dot: string }> = {
+  cyan: { text: 'text-cyan-600 dark:text-cyan-400', soft: 'bg-cyan-500/10 border-cyan-500/25', dot: 'bg-cyan-500' },
+  emerald: { text: 'text-emerald-600 dark:text-emerald-400', soft: 'bg-emerald-500/10 border-emerald-500/25', dot: 'bg-emerald-500' },
+  violet: { text: 'text-violet-600 dark:text-violet-400', soft: 'bg-violet-500/10 border-violet-500/25', dot: 'bg-violet-500' },
+  amber: { text: 'text-amber-600 dark:text-amber-400', soft: 'bg-amber-500/10 border-amber-500/25', dot: 'bg-amber-500' },
+  rose: { text: 'text-rose-600 dark:text-rose-400', soft: 'bg-rose-500/10 border-rose-500/25', dot: 'bg-rose-500' },
+  indigo: { text: 'text-indigo-600 dark:text-indigo-400', soft: 'bg-indigo-500/10 border-indigo-500/25', dot: 'bg-indigo-500' },
+};
 
-export default function ArchitectureDiagram({ flow, accentColor = 'emerald' }: ArchitectureDiagramProps) {
-  if (!flow || flow.length === 0) return null;
-
-  const colorMap = {
-    cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400', arrow: 'text-cyan-500' },
-    emerald: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-emerald-400', arrow: 'text-emerald-500' },
-    violet: { bg: 'bg-violet-500/10', border: 'border-violet-500/30', text: 'text-violet-400', arrow: 'text-violet-500' },
-    amber: { bg: 'bg-amber-500/10', border: 'border-amber-500/30', text: 'text-amber-400', arrow: 'text-amber-500' },
-    rose: { bg: 'bg-rose-500/10', border: 'border-rose-500/30', text: 'text-rose-400', arrow: 'text-rose-500' },
-    indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/30', text: 'text-indigo-400', arrow: 'text-indigo-500' },
-  };
-
-  const activeColor = colorMap[accentColor] || colorMap.emerald;
-
-  const getStepIcon = (index: number) => {
-    switch (index % 5) {
-      case 0: return Cpu;
-      case 1: return Server;
-      case 2: return Database;
-      case 3: return Activity;
-      case 4: return Mail;
-      default: return Sparkles;
-    }
-  };
-
+export default function ArchitectureDiagram({ flow, accent }: { flow: ArchitectureNode[]; accent: string }) {
+  const a = ACCENT[accent] ?? ACCENT.cyan;
   return (
-    <div className="w-full my-6 p-6 rounded-2xl bg-zinc-950/80 border border-white/10 backdrop-blur-md">
-      <div className="flex items-center gap-2 mb-6">
-        <div className={`w-2 h-2 rounded-full ${activeColor.bg} animate-ping`} />
-        <span className="text-xs font-mono tracking-widest text-zinc-400 uppercase font-semibold">
-          Verified System Architecture &amp; Workflow Flowchart
-        </span>
-      </div>
-
-      {/* Responsive Horizontal / Vertical Flowchart */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        {flow.map((node, idx) => {
-          const IconComponent = getStepIcon(idx);
-          const isLast = idx === flow.length - 1;
-
-          return (
-            <div key={idx} className="flex-1 flex flex-col md:flex-row items-center gap-3">
-              {/* Node Box */}
-              <div className={`w-full p-4 rounded-xl ${activeColor.bg} border ${activeColor.border} text-center flex flex-col items-center justify-center hover:scale-[1.02] transition-transform`}>
-                <div className="w-8 h-8 rounded-lg bg-zinc-900/80 flex items-center justify-center mb-2">
-                  <IconComponent className={`w-4 h-4 ${activeColor.text}`} />
-                </div>
-                <div className="text-sm font-bold text-white mb-0.5">{node.title}</div>
-                <div className="text-[11px] text-zinc-400 font-mono">{node.sub}</div>
-              </div>
-
-              {/* Arrow Connector */}
-              {!isLast && (
-                <div className="flex items-center justify-center my-1 md:my-0">
-                  <ArrowRight className={`w-5 h-5 ${activeColor.arrow} hidden md:block rotate-0`} />
-                  <div className={`w-0.5 h-6 ${activeColor.bg} md:hidden`} />
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+    <div className="flex flex-col sm:flex-row sm:items-stretch gap-2">
+      {flow.map((node, i) => (
+        <Fragment key={node.title}>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 + i * 0.08 }}
+            className={`flex-1 p-3 rounded-xl border ${a.soft}`}
+          >
+            <div className={`text-sm font-semibold ${a.text}`}>{node.title}</div>
+            <div className="text-xs text-muted mt-0.5">{node.sub}</div>
+          </motion.div>
+          {i < flow.length - 1 && (
+            <ArrowRight className="w-4 h-4 text-muted self-center shrink-0 rotate-90 sm:rotate-0" />
+          )}
+        </Fragment>
+      ))}
     </div>
   );
 }

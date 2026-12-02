@@ -1,50 +1,39 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Yaswanth Vaddi | Mechanical Engineering & Data Science Portfolio',
-  description: 'Personal portfolio of Yaswanth Vaddi showcasing Mechanical Engineering, Data Science (IIT Madras BS), Celery & Redis Flask web applications, Kaggle Machine Learning competitions, and RFM/ABC Data Analytics.',
-  keywords: [
-    'Yaswanth Vaddi',
-    'Portfolio',
-    'Mechanical Engineering',
-    'Data Science',
-    'IIT Madras',
-    'Flask Celery Redis',
-    'Vue 3',
-    'Kaggle ML',
-    'RFM Customer Segmentation',
-    'SARIMA Demand Forecasting'
-  ],
+  title: 'Yaswanth Vaddi | Data Science & Software Portfolio',
+  description:
+    'Portfolio of Yaswanth Vaddi, IIT Madras BS Data Science student: motion-tracking rehab games, Flask and Vue web apps, machine learning and business analytics.',
   authors: [{ name: 'Yaswanth Vaddi' }],
   openGraph: {
-    title: 'Yaswanth Vaddi | Mechanical Engineering & Data Science Portfolio',
-    description: 'Engineering robust software architecture, GBDT machine learning, and time-series data analytics.',
+    title: 'Yaswanth Vaddi | Portfolio',
+    description: 'Computer vision, full-stack web apps, machine learning and data analytics.',
     type: 'website',
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f8fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#07090e' },
+  ],
+};
+
+// Runs before paint so the saved or system theme applies without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable} scroll-smooth dark`}>
-      <body className="bg-[#07090e] text-zinc-100 font-sans antialiased min-h-screen selection:bg-cyan-500 selection:text-black">
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="font-sans antialiased min-h-screen selection:bg-accent selection:text-white">
         {children}
       </body>
     </html>
