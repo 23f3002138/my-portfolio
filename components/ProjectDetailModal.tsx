@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check, Info } from 'lucide-react';
+import { X, Check, Info, ExternalLink } from 'lucide-react';
 import type { Project } from '@/data/projects';
 import ArchitectureDiagram, { ACCENT } from './ArchitectureDiagram';
 import { GithubIcon } from './Icons';
@@ -90,15 +90,28 @@ export default function ProjectDetailModal({ project, onClose }: { project: Proj
                 </ul>
               </div>
 
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-accent to-accent-2"
-              >
-                <GithubIcon className="w-4 h-4" />
-                View on GitHub
-              </a>
+              <div className="flex flex-wrap gap-2">
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-accent hover:opacity-90"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Live demo
+                  </a>
+                )}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-line hover:border-accent/60"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  {project.githubLabel ? `${project.githubLabel} on GitHub` : 'View on GitHub'}
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>
