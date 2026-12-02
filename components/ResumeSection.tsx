@@ -11,7 +11,7 @@ const RESUME_URL = `${base}/resume.pdf`;
 
 export default function ResumeSection() {
   return (
-    <section id="resume" className="px-5 py-24 sm:py-32 bg-bg-alt border-y border-line">
+    <section id="resume" className="px-5 py-24 sm:py-32 bg-bg-alt/60 border-y border-line">
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-line bg-card p-8 sm:p-12">

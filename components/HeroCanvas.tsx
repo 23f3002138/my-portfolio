@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-// Drifting node network behind the hero. Reads the accent colour from CSS so it
+// Drifting node network fixed behind the whole page. Reads the accent colour from CSS so it
 // follows the light/dark theme; pauses when off-screen; static if reduced motion.
 export default function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement | null>(null);
@@ -30,13 +30,13 @@ export default function HeroCanvas() {
     };
     resize();
 
-    const count = Math.min(Math.floor(w / 28), 55);
+    const count = Math.min(Math.floor(w / 24), 70);
     const nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 0.8,
+      r: Math.random() * 1.8 + 1.4,
     }));
 
     const rgb = () => {
@@ -56,16 +56,16 @@ export default function HeroCanvas() {
           if (a.x < 0 || a.x > w) a.vx *= -1;
           if (a.y < 0 || a.y > h) a.vy *= -1;
         }
-        ctx.fillStyle = `rgba(${c},0.55)`;
+        ctx.fillStyle = `rgba(${c},0.85)`;
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(${c},${0.18 * (1 - d / 130)})`;
-            ctx.lineWidth = 0.8;
+          if (d < 140) {
+            ctx.strokeStyle = `rgba(${c},${0.38 * (1 - d / 140)})`;
+            ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -73,8 +73,9 @@ export default function HeroCanvas() {
           }
         }
         const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
-        if (md < 170) {
-          ctx.strokeStyle = `rgba(${c},${0.35 * (1 - md / 170)})`;
+        if (md < 220) {
+          ctx.strokeStyle = `rgba(${c},${0.85 * (1 - md / 220)})`;
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
@@ -111,7 +112,7 @@ export default function HeroCanvas() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
+      className="fixed inset-0 -z-10 w-screen h-[100lvh] pointer-events-none"
     />
   );
 }
