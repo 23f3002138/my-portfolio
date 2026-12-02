@@ -9,7 +9,7 @@ import { GithubIcon } from './Icons';
 export default function GroupProject() {
   const reduce = useReducedMotion();
   return (
-    <section id="team" className="px-5 py-24 sm:py-32 bg-bg-alt border-y border-line">
+    <section id="team" className="px-5 py-24 sm:py-32 bg-bg-alt/60 border-y border-line">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="Teamwork"

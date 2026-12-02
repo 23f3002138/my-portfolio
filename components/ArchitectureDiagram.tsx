@@ -11,7 +11,7 @@ export const ACCENT: Record<string, { text: string; soft: string; dot: string }>
   violet: { text: 'text-violet-600 dark:text-violet-400', soft: 'bg-violet-500/10 border-violet-500/25', dot: 'bg-violet-500' },
   amber: { text: 'text-amber-600 dark:text-amber-400', soft: 'bg-amber-500/10 border-amber-500/25', dot: 'bg-amber-500' },
   rose: { text: 'text-rose-600 dark:text-rose-400', soft: 'bg-rose-500/10 border-rose-500/25', dot: 'bg-rose-500' },
-  indigo: { text: 'text-indigo-600 dark:text-indigo-400', soft: 'bg-indigo-500/10 border-indigo-500/25', dot: 'bg-indigo-500' },
+  indigo: { text: 'text-teal-700 dark:text-teal-300', soft: 'bg-teal-500/10 border-teal-500/25', dot: 'bg-teal-500' },
 };
 
 export default function ArchitectureDiagram({ flow, accent }: { flow: ArchitectureNode[]; accent: string }) {

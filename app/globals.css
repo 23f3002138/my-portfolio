@@ -3,29 +3,36 @@
 /* Theme: html[data-theme="light" | "dark"], set before paint by the script in layout.tsx */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Palette: warm paper / charcoal, deep teal paired with warm amber-coral. */
 :root {
-  --bg: #f7f8fb;
-  --bg-alt: #eef1f6;
-  --card: #ffffff;
-  --fg: #0f172a;
-  --muted: #526077;
-  --line: rgba(15, 23, 42, 0.1);
-  --accent: #0891b2;
-  --accent-2: #4f46e5;
-  --glow: rgba(8, 145, 178, 0.14);
+  --bg: #faf7f2;
+  --bg-alt: #f2ede4;
+  --card: #fffdf9;
+  --fg: #1c1917;
+  --muted: #6b625a;
+  --line: rgba(28, 25, 23, 0.1);
+  --accent: #0f766e;
+  --accent-2: #e2632b;
+  --glow: rgba(226, 99, 43, 0.12);
+  --term-bg: #14110f;
+  --term-fg: #e9e3d9;
+  --term-green: #7ee2a8;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #07090e;
-  --bg-alt: #0b0f17;
-  --card: #10141d;
-  --fg: #e8ecf3;
-  --muted: #94a0b4;
-  --line: rgba(255, 255, 255, 0.09);
-  --accent: #22d3ee;
-  --accent-2: #818cf8;
-  --glow: rgba(34, 211, 238, 0.12);
+  --bg: #0f0e0d;
+  --bg-alt: #161412;
+  --card: #1b1917;
+  --fg: #efe9e1;
+  --muted: #a39a90;
+  --line: rgba(255, 245, 230, 0.09);
+  --accent: #2dd4bf;
+  --accent-2: #fb923c;
+  --glow: rgba(251, 146, 60, 0.12);
+  --term-bg: #0a0908;
+  --term-fg: #e9e3d9;
+  --term-green: #7ee2a8;
   color-scheme: dark;
 }
 
@@ -173,4 +180,8 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }

@@ -4,7 +4,6 @@ import { useRef, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, FileText } from 'lucide-react';
 import { GithubIcon } from './Icons';
-import HeroCanvas from './HeroCanvas';
 import BlueprintWords from './BlueprintWords';
 
 const WORDS = ['Mechanical Engineering', 'Data Science', 'Full-Stack Apps', 'Machine Learning', 'Computer Vision'];
@@ -71,7 +70,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative min-h-[100svh] flex items-center overflow-hidden px-5 pt-24 pb-16">
-      <HeroCanvas />
 
       <motion.div style={{ y, opacity }} className="relative z-10 max-w-6xl mx-auto w-full">
         <motion.p {...item(0)} className="font-mono text-sm text-muted mb-4">
@@ -90,7 +88,7 @@ export default function Hero() {
         />
 
         <motion.div {...item(1)} className="mt-6 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">I work on</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">What I enjoy working on</p>
           <BlueprintWords words={WORDS} />
         </motion.div>
 
