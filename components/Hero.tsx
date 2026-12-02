@@ -1,147 +1,106 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ArrowRight, FileText, Cpu, Database, Binary, Layers } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown, ArrowRight, FileText } from 'lucide-react';
+import { GithubIcon } from './Icons';
 import HeroCanvas from './HeroCanvas';
 
+const ROLES = ['Computer vision', 'Full-stack web apps', 'Machine learning', 'Data analytics'];
+
 export default function Hero() {
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 600], [0, reduce ? 0 : 120]);
+  const opacity = useTransform(scrollY, [0, 500], [1, 0]);
+
+  const item = (i: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 22, filter: 'blur(8px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    transition: { duration: 0.7, delay: 0.1 + i * 0.09, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#07090e]">
-      {/* Background Interactive Nodes Canvas */}
+    <section id="top" className="relative min-h-[100svh] flex items-center overflow-hidden px-5 pt-24 pb-16">
       <HeroCanvas />
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-accent/10 blur-[140px] pointer-events-none" />
 
-      {/* Subtle Background Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
-        {/* Status Pill */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-6 backdrop-blur-md shadow-lg shadow-cyan-500/5"
-        >
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-          <span>IIT Madras &bull; Mechanical Engineering &amp; Data Science</span>
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6"
-        >
-          YASWANTH <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-400">VADDI</span>
-        </motion.h1>
-
-        {/* Multidisciplinary Pillars Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-lg sm:text-xl md:text-2xl text-zinc-300 max-w-3xl font-light mb-8 leading-relaxed"
-        >
-          Engineering robust software systems, quantitative data analytics, time-series forecasting, and interactive technology at the intersection of <span className="text-cyan-400 font-normal">Mechanical Engineering</span> and <span className="text-blue-400 font-normal">Data Science</span>.
+      <motion.div style={{ y, opacity }} className="relative z-10 max-w-6xl mx-auto w-full">
+        <motion.p {...item(0)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-card/70 backdrop-blur text-xs font-mono text-muted mb-7">
+          <span className="relative flex w-2 h-2">
+            <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
+            <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
+          </span>
+          IIT Madras BS Data Science · Mechanical Engineering
         </motion.p>
 
-        {/* Specialized Skills Badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-wrap justify-center gap-3 mb-10 text-xs font-medium text-zinc-300"
-        >
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-white/10">
-            <Cpu className="w-3.5 h-3.5 text-cyan-400" /> Software Engineering
-          </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-white/10">
-            <Database className="w-3.5 h-3.5 text-emerald-400" /> Celery &amp; Redis Architecture
-          </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-white/10">
-            <Binary className="w-3.5 h-3.5 text-rose-400" /> Machine Learning (Kaggle 0.27)
-          </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-white/10">
-            <Layers className="w-3.5 h-3.5 text-amber-400" /> RFM &amp; Time-Series Analytics
-          </span>
-        </motion.div>
+        <motion.h1 {...item(1)} className="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-[0.95]">
+          Yaswanth
+          <br />
+          <span className="text-gradient">Vaddi</span>
+        </motion.h1>
 
-        {/* Action CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-14"
-        >
-          <button
-            onClick={() => scrollToSection('projects')}
-            className="group px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-xl shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:scale-[1.02] transition-all flex items-center gap-2"
+        <motion.p {...item(2)} className="mt-7 max-w-2xl text-lg sm:text-xl text-muted leading-relaxed">
+          I build software that measures and predicts things: motion-tracking rehab games driven by a
+          webcam or Kinect, Flask and Vue web apps, and forecasting models for real business data.
+        </motion.p>
+
+        <motion.ul {...item(3)} className="mt-6 flex flex-wrap gap-2">
+          {ROLES.map((r) => (
+            <li key={r} className="px-3 py-1 rounded-full text-xs font-mono border border-line bg-card/60 text-muted">
+              {r}
+            </li>
+          ))}
+        </motion.ul>
+
+        <motion.div {...item(4)} className="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-accent to-accent-2 shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:-translate-y-0.5 transition-all"
           >
-            <span>View Projects</span>
+            See my work
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-
-          <button
-            onClick={() => scrollToSection('resume')}
-            className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-zinc-900/90 hover:bg-zinc-800 border border-white/15 text-zinc-200 hover:text-white transition-all flex items-center gap-2"
+          </a>
+          <a
+            href="#resume"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm border border-line bg-card/70 hover:border-accent/60 transition-colors"
           >
-            <FileText className="w-4 h-4 text-cyan-400" />
-            <span>Resume</span>
-          </button>
-
+            <FileText className="w-4 h-4 text-accent" />
+            Resume
+          </a>
           <a
             href="https://github.com/23f3002138"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/15 text-zinc-300 hover:text-cyan-400 transition-all"
-            aria-label="GitHub Profile"
+            aria-label="GitHub profile"
+            className="w-11 h-11 grid place-items-center rounded-full border border-line bg-card/70 hover:border-accent/60 hover:text-accent transition-colors"
           >
             <GithubIcon className="w-5 h-5" />
           </a>
-
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/15 text-zinc-300 hover:text-blue-400 transition-all"
-            aria-label="LinkedIn Profile"
-          >
-            <LinkedinIcon className="w-5 h-5" />
-          </a>
         </motion.div>
 
-        {/* Key Metrics Quick Highlights */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 w-full max-w-4xl"
-        >
-          <div className="p-4 rounded-2xl bg-zinc-900/50 border border-white/10 backdrop-blur-md text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-cyan-400 font-mono">06</div>
-            <div className="text-xs text-zinc-400 mt-1 uppercase font-mono tracking-wider">Technical Projects</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-zinc-900/50 border border-white/10 backdrop-blur-md text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">Vue+Flask</div>
-            <div className="text-xs text-zinc-400 mt-1 uppercase font-mono tracking-wider">Celery &amp; Redis Queue</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-zinc-900/50 border border-white/10 backdrop-blur-md text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-rose-400 font-mono">0.27</div>
-            <div className="text-xs text-zinc-400 mt-1 uppercase font-mono tracking-wider">Kaggle Score</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-zinc-900/50 border border-white/10 backdrop-blur-md text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-amber-400 font-mono">RFM &amp; ABC</div>
-            <div className="text-xs text-zinc-400 mt-1 uppercase font-mono tracking-wider">Data Analytics</div>
-          </div>
-        </motion.div>
-      </div>
+        <motion.dl {...item(5)} className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+          {[
+            ['6', 'Projects'],
+            ['27', 'Rehab games'],
+            ['146', 'API test cases'],
+            ['0.27', 'Kaggle score'],
+          ].map(([v, l]) => (
+            <div key={l} className="p-4 rounded-2xl border border-line bg-card/60 backdrop-blur">
+              <dt className="sr-only">{l}</dt>
+              <dd className="text-2xl sm:text-3xl font-bold font-mono text-gradient">{v}</dd>
+              <dd className="text-xs text-muted mt-1 font-mono uppercase tracking-wider">{l}</dd>
+            </div>
+          ))}
+        </motion.dl>
+      </motion.div>
+
+      <a
+        href="#projects"
+        aria-label="Scroll to projects"
+        className="hidden sm:grid absolute bottom-6 left-1/2 -translate-x-1/2 w-10 h-10 place-items-center rounded-full border border-line text-muted hover:text-accent animate-bounce"
+      >
+        <ArrowDown className="w-4 h-4" />
+      </a>
     </section>
   );
 }

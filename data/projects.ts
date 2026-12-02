@@ -1,310 +1,180 @@
-export interface ProjectLink {
-  github?: string;
-  kaggle?: string;
-  isPrivate?: boolean;
-  privateLabel?: string;
-  isTeam?: boolean;
-}
+// All project facts below were checked against each repository's README,
+// source tree and commit history. Keep them accurate when editing.
+
+export type Accent = 'cyan' | 'emerald' | 'violet' | 'amber' | 'rose' | 'indigo';
 
 export interface ArchitectureNode {
   title: string;
   sub: string;
-  icon?: string;
 }
 
 export interface Project {
   id: string;
-  number: string;
   title: string;
-  category: 'Software Engineering' | 'Data Science & ML' | 'Data Analytics' | 'Interactive / XR';
-  subtitle: string;
-  shortDescription: string;
-  fullOverview: string;
-  problemStatement?: string;
-  approach?: string;
-  technologies: string[];
-  links: ProjectLink;
-  badge: string;
-  accentColor: 'cyan' | 'emerald' | 'violet' | 'amber' | 'rose' | 'indigo';
-  keyFeatures: { title: string; detail: string }[];
-  architectureFlow?: ArchitectureNode[];
-  resultsAndFindings?: string[];
-  metrics?: { label: string; value: string }[];
-  privacyNote?: string;
+  tagline: string;
+  category: string;
+  summary: string;
+  overview: string;
+  features: { title: string; detail: string }[];
+  stack: string[];
+  flow?: ArchitectureNode[];
+  highlight?: { label: string; value: string };
+  github: string;
+  accent: Accent;
+  note?: string;
 }
 
-export const PROJECTS_DATA: Project[] = [
+export const PROJECTS: Project[] = [
   {
-    id: 'may2026-team-006',
-    number: '01',
-    title: 'Software Engineering Team Platform',
-    category: 'Software Engineering',
-    subtitle: 'Modular Full-Stack Web Application & Team Software Architecture',
-    shortDescription: 'Enterprise software engineering team project built using modern Agile methodologies, modular component architecture, and clean API boundaries.',
-    fullOverview: 'A full-stack software engineering application developed as a team project. It demonstrates enterprise software engineering standards, including modular feature organization, clean REST API contracts, database schema design, automated unit testing, and collaborative Git workflow management.',
-    problemStatement: 'Designing a scalable, modular web application that coordinates multiple features across frontend and backend services while maintaining strict version control and code quality in a team environment.',
-    approach: 'Implemented modular component design, decoupled API routes, structured relational data schema, pull request code reviews, and structured sprint cycles.',
-    technologies: ['TypeScript', 'React', 'Node.js', 'REST APIs', 'SQL', 'Git Workflow'],
-    links: {
-      github: 'https://github.com/agarwal-muskan/MAY2026-Team-006',
-      isTeam: true,
-    },
-    badge: 'Software Engineering Team Project',
-    accentColor: 'cyan',
-    keyFeatures: [
-      {
-        title: 'Modular Full-Stack Architecture',
-        detail: 'Clean separation of frontend UI, RESTful endpoints, and relational database persistence models.'
-      },
-      {
-        title: 'Agile & Team Git Workflow',
-        detail: 'Collaborative development leveraging feature branching, structured PR code reviews, and issue tracking.'
-      },
-      {
-        title: 'Data Validation & Error Resilience',
-        detail: 'End-to-end data schema validation, sanitized request handling, and synchronized client state management.'
-      }
+    id: 'rehax',
+    title: 'RehaX: Rehabilitation Motion Games',
+    tagline: 'Markerless motion-tracking physiotherapy games',
+    category: 'Computer vision · Health tech',
+    summary:
+      'Turns physiotherapy exercises into 27 browser games. A Kinect V2 or an ordinary webcam tracks the body, measures joint angles, counts only valid reps and saves a report for every session.',
+    overview:
+      'You move in front of a Kinect V2 or a webcam; the system tracks your skeleton, measures joint angles, validates each repetition and drives a game with your movement. Each sensor runs as its own Python process and publishes skeleton frames to a small local message hub. The game server computes angles, checks form and streams results to the browser, where the games are drawn on an HTML canvas. A built-in simulator lets anyone try it without hardware.',
+    features: [
+      { title: '3 motion sources', detail: 'Kinect V2 (25-joint 3D skeleton with depth), any webcam through Google MediaPipe Pose, or a built-in movement simulator.' },
+      { title: '12 clinical exercises', detail: 'Elbow, knee, shoulder, hip, neck and trunk movements plus sit-to-stand, with live angle, range of motion, velocity and rep counting.' },
+      { title: 'Only valid reps score', detail: 'Each repetition is checked for form; compensation such as leaning or shoulder hiking is flagged.' },
+      { title: 'Session reports', detail: 'Range of motion over time, movement smoothness (SPARC / LDLJ), symmetry and rep-by-rep detail, per patient.' },
     ],
-    architectureFlow: [
-      { title: 'Frontend Layer', sub: 'React & Modular UI Components' },
-      { title: 'API Gateway', sub: 'RESTful Route Controllers' },
-      { title: 'Application Logic', sub: 'Business Rules & Validation' },
-      { title: 'Database Layer', sub: 'Relational Schema Persistence' }
+    stack: ['Python', 'MediaPipe Pose', 'Kinect V2 (PyKinect2)', 'OpenCV', 'NumPy', 'JavaScript', 'HTML Canvas', 'pytest'],
+    flow: [
+      { title: 'Sensor process', sub: 'Kinect V2 · Webcam · Simulator' },
+      { title: 'Message hub', sub: 'Pure-Python local bus' },
+      { title: 'Game server', sub: 'Angles · rep validation' },
+      { title: 'Browser games', sub: '27 canvas games + reports' },
     ],
-    resultsAndFindings: [
-      'Successfully delivered a modular, full-stack application following Agile sprint cycles.',
-      'Maintained high code consistency through automated linting and structured code review standards.'
-    ]
+    highlight: { label: 'Games', value: '27' },
+    github: 'https://github.com/23f3002138/rehabitation',
+    accent: 'indigo',
+    note: 'Research and patient-engagement tool, not a certified medical device.',
   },
   {
     id: 'hospital-management-v2',
-    number: '02',
     title: 'Hospital Management System V2',
-    category: 'Software Engineering',
-    subtitle: 'Asynchronous Vue 3 & Flask Healthcare Platform with Celery Beat & Redis',
-    shortDescription: 'Enterprise healthcare platform featuring role-based authentication, Celery async background processing, Redis caching, daily automated appointment reminders, and monthly doctor reports.',
-    fullOverview: 'A comprehensive healthcare management application built with a Vue 3 Single Page Application (SPA) frontend and a Flask RESTful API backend. Celery and Redis powers asynchronous background task processing, avoiding API blocking during heavy operations such as PDF/CSV treatment history exports, while Celery Beat manages daily automated email reminders and monthly doctor activity reports.',
-    problemStatement: 'Traditional web applications freeze client connections when generating massive treatment history CSV/PDF exports or dispatching batch email reminders to hundreds of patients.',
-    approach: 'Decoupled heavy computation from Flask API request threads by offloading background tasks to Celery workers using Redis as the message broker, combined with Celery Beat cron scheduling for automated emails.',
-    technologies: ['Vue 3', 'Vue Router', 'Vuex', 'Flask', 'Flask-SQLAlchemy', 'Celery', 'Redis', 'Bootstrap 5', 'Flask-JWT-Extended', 'xhtml2pdf'],
-    links: {
-      github: 'https://github.com/23f3002138/Hospital_Management_App_V2_23f3002138',
-    },
-    badge: 'Flask + Celery + Redis',
-    accentColor: 'emerald',
-    metrics: [
-      { label: 'Task Queue Broker', value: 'Redis 5.0' },
-      { label: 'Async Engine', value: 'Celery Beat' },
-      { label: 'Frontend Stack', value: 'Vue 3 + Vuex' }
+    tagline: 'Vue 3 SPA + Flask REST API with Celery jobs',
+    category: 'Full-stack web',
+    summary:
+      'Role-based hospital app for admins, doctors and patients. Celery workers with a Redis broker handle daily appointment reminders, monthly doctor reports and treatment-history exports in the background.',
+    overview:
+      'A Vue 3 single-page app (Vue Router, Vuex, Bootstrap 5, Axios) talks to a Flask REST API secured with JWT. Admins manage departments, doctors and patients; doctors set availability and complete treatments; patients find doctors, book appointments and export their history. Celery Beat schedules a daily 8:00 reminder job and a monthly report on the 1st, and exports are generated asynchronously so the API never blocks.',
+    features: [
+      { title: 'Three role portals', detail: 'Separate admin, doctor and patient views with JWT auth and bcrypt password hashing.' },
+      { title: 'Scheduled jobs', detail: 'Celery Beat sends daily appointment reminders and monthly activity reports to doctors by email.' },
+      { title: 'Async exports', detail: 'Patients request their treatment history; a Celery task builds it and emails the file.' },
+      { title: 'PDF generation', detail: 'Reports rendered to PDF with xhtml2pdf.' },
     ],
-    keyFeatures: [
-      {
-        title: 'Asynchronous Background Jobs',
-        detail: 'Heavy export tasks like patient treatment history CSV generation run asynchronously via Celery without blocking the main Web API.'
-      },
-      {
-        title: 'Celery Beat Automated Scheduler',
-        detail: 'Cron-scheduled tasks send daily email reminders at 8:00 AM for appointments and monthly activity reports on the 1st of every month to doctors.'
-      },
-      {
-        title: 'Role-Based Security & JWT Auth',
-        detail: 'Multi-tier access control separating Patient, Doctor, and Admin workflows with encrypted JWT tokens and password hashing.'
-      }
+    stack: ['Vue 3', 'Vue Router', 'Vuex', 'Bootstrap 5', 'Flask', 'Flask-SQLAlchemy', 'Flask-JWT-Extended', 'Celery', 'Redis', 'xhtml2pdf'],
+    flow: [
+      { title: 'Vue 3 SPA', sub: 'Vuex state · Axios' },
+      { title: 'Flask REST API', sub: 'JWT · role checks' },
+      { title: 'SQLAlchemy', sub: 'Models & persistence' },
+      { title: 'Redis + Celery', sub: 'Beat schedules · workers' },
     ],
-    architectureFlow: [
-      { title: 'Vue 3 SPA', sub: 'Reactive Frontend & Vuex State' },
-      { title: 'Flask REST API', sub: 'JWT Authentication & Controllers' },
-      { title: 'Database', sub: 'Flask-SQLAlchemy Models' },
-      { title: 'Redis Broker', sub: 'Message Queue & Result Backend' },
-      { title: 'Celery Workers', sub: 'Async CSV/PDF Exports & Email Tasks' },
-      { title: 'Celery Beat', sub: 'Daily & Monthly Cron Scheduling' }
-    ],
-    resultsAndFindings: [
-      'Eliminated request timeout latency for report generation by moving tasks to background Celery workers.',
-      'Automated daily patient engagement through scheduled SMTP email notifications.'
-    ]
+    github: 'https://github.com/23f3002138/Hospital_Management_App_V2_23f3002138',
+    accent: 'emerald',
   },
   {
-    id: 'quiz-master-app',
-    number: '03',
-    title: 'Quiz Master Platform',
-    category: 'Software Engineering',
-    subtitle: 'Interactive Assessment Engine & Admin Management System',
-    shortDescription: 'Full-featured quiz creation and evaluation system built with Flask, featuring admin subject/chapter management, timed quiz attempts, and user performance analytics.',
-    fullOverview: 'Quiz Master is an interactive web platform engineered for educational assessment management. Administrators can organize subjects into chapters, configure customizable quizzes with timed limits and customized question banks, while users take quizzes in real-time with instant score tracking.',
-    problemStatement: 'Creating a seamless assessment environment with role-based permissions, dynamic subject-chapter hierarchy, real-time score computation, and historical performance tracking.',
-    approach: 'Designed a structured relational database schema utilizing Flask-SQLAlchemy, implemented Flask-Login for session security, and created dynamic assessment templates with real-time time-taken tracking.',
-    technologies: ['Flask', 'Flask-SQLAlchemy', 'Flask-Login', 'Jinja2', 'SQLite', 'Werkzeug Security', 'HTML5/CSS3'],
-    links: {
-      github: 'https://github.com/23f3002138/quiz_master_23f3002138',
-    },
-    badge: 'Flask Assessment System',
-    accentColor: 'violet',
-    keyFeatures: [
-      {
-        title: 'Admin Subject & Chapter Hierarchy',
-        detail: 'Hierarchical content management supporting Subjects → Chapters → Quizzes → Multiple-Choice Questions with customizable point values.'
-      },
-      {
-        title: 'Real-Time Assessment Engine',
-        detail: 'Interactive quiz submission flow with auto-scoring, time-taken metric tracking, and immediate performance feedback.'
-      },
-      {
-        title: 'User Analytics & Score History',
-        detail: 'Personalized dashboard displaying historical quiz attempts, total scores, completion timestamps, and subject progress.'
-      }
+    id: 'quiz-master',
+    title: 'Quiz Master',
+    tagline: 'Quiz management and assessment app in Flask',
+    category: 'Full-stack web',
+    summary:
+      'Admins organise subjects, chapters and quizzes and write questions; users take quizzes, get scored instantly and track their history.',
+    overview:
+      'A server-rendered Flask app with separate admin and user route modules. Admins manage the subject → chapter → quiz → question hierarchy and users; users register, attempt quizzes and see their past scores. Data lives in SQLite through Flask-SQLAlchemy, with Flask-Migrate for schema changes and Flask-Login for sessions.',
+    features: [
+      { title: 'Admin dashboard', detail: 'Create and edit subjects, chapters, quizzes and questions, and manage users.' },
+      { title: 'User dashboard', detail: 'Take quizzes, get immediate scores and review past attempts.' },
+      { title: 'Role-based auth', detail: 'Registration and login with Flask-Login and separate admin/user routes.' },
     ],
-    architectureFlow: [
-      { title: 'Jinja2 UI', sub: 'Dynamic Frontend Templates' },
-      { title: 'Flask Core', sub: 'Route Handlers & Session Auth' },
-      { title: 'SQLAlchemy Models', sub: 'Users, Quizzes, Questions, Scores' },
-      { title: 'SQLite DB', sub: 'Relational Data Storage' }
-    ],
-    resultsAndFindings: [
-      'Engineered an intuitive RBAC flow separating Administrator quiz management from Student quiz attempts.',
-      'Implemented accurate time-taken logging and automated real-time score calculation.'
-    ]
+    stack: ['Python', 'Flask', 'Flask-SQLAlchemy', 'Flask-Login', 'Flask-Migrate', 'Jinja2', 'SQLite', 'HTML/CSS'],
+    github: 'https://github.com/23f3002138/quiz_master_23f3002138',
+    accent: 'violet',
   },
   {
     id: 'bdm-capstone',
-    number: '04',
-    title: 'Business Data Analytics & Decision Optimization',
-    category: 'Data Analytics',
-    subtitle: 'RFM Customer Segmentation, ABC Classification & Time-Series Demand Forecasting',
-    shortDescription: 'Capstone business analytics project applying behavioral RFM customer segmentation, ABC inventory matrixing, SARIMA time-series forecasting, and margin scenario modeling.',
-    fullOverview: 'A comprehensive Business Data Management capstone project focused on converting operational sales data into actionable strategic insights. Combines customer purchasing behavior analysis via RFM, inventory optimization through ABC demand classification, seasonal demand forecasting using SARIMA and Holt Linear Trend algorithms, and cost/pricing margin sensitivity modeling.',
-    problemStatement: 'Unstructured sales data lacks customer segmentation clarity, leading to stockouts of key SKUs and inefficient marketing spend.',
-    approach: 'Applied RFM (Recency, Frequency, Monetary) clustering to identify high-value customer personas, classified product SKUs via ABC revenue analysis, and modeled seasonal demand curves using statsmodels SARIMA algorithms.',
-    technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Statsmodels (SARIMA)', 'Holt Linear Trend', 'Jupyter', 'Excel'],
-    links: {
-      github: 'https://github.com/23f3002138/BDM-Capstone-Data-Analysis',
-    },
-    badge: 'Data Analytics Capstone',
-    accentColor: 'amber',
-    privacyNote: 'Strictly sanitized data analytics framework — zero raw business data or private customer information exposed.',
-    metrics: [
-      { label: 'Segmentation', value: 'RFM Clusters' },
-      { label: 'Inventory Model', value: 'ABC Matrix' },
-      { label: 'Forecasting', value: 'SARIMA & Holt' }
+    title: 'BDM Capstone: Business Data Analysis',
+    tagline: 'Segmentation, forecasting and profitability on real sales data',
+    category: 'Data analytics',
+    summary:
+      'Business Data Management capstone: RFM customer segmentation, ABC product classification, SARIMA and Holt demand forecasting, and margin scenario modelling on historical sales data.',
+    overview:
+      'The project tackles three business problems in three notebooks: segmenting customers by purchasing behaviour, forecasting demand to plan inventory, and analysing product-level profitability. The workflow runs from cleaning and EDA through RFM analysis, demand analysis, time-series forecasting, ABC classification, profitability analysis and pricing/cost scenarios, with proposal, mid-term and final reports.',
+    features: [
+      { title: 'RFM segmentation', detail: 'Recency, frequency and monetary scores group customers into actionable segments.' },
+      { title: 'Demand forecasting', detail: 'SARIMA and Holt linear-trend models for future demand.' },
+      { title: 'ABC classification', detail: 'Products ranked by contribution to prioritise inventory.' },
+      { title: 'Scenario modelling', detail: 'Impact of pricing and cost changes on product margins.' },
     ],
-    keyFeatures: [
-      {
-        title: 'RFM Behavioral Customer Segmentation',
-        detail: 'Calculated Recency, Frequency, and Monetary metrics to segment customers into actionable purchasing behavioral tiers.'
-      },
-      {
-        title: 'ABC Inventory Classification',
-        detail: 'Classified inventory SKUs based on cumulative revenue contribution (A: top revenue drivers, B: moderate, C: long-tail).'
-      },
-      {
-        title: 'SARIMA & Holt Time-Series Demand Forecasting',
-        detail: 'Built predictive time-series models capturing seasonality patterns and trends for stock planning.'
-      },
-      {
-        title: 'Profitability & Pricing Scenario Modeling',
-        detail: 'Simulated pricing adjustments and cost variations to quantify gross margin sensitivity and optimize product profitability.'
-      }
-    ],
-    architectureFlow: [
-      { title: 'Data Cleaning', sub: 'Handling Outliers & Preprocessing' },
-      { title: 'RFM Segmentation', sub: 'Customer Behavioral Clusters' },
-      { title: 'ABC Matrix', sub: 'SKU Demand & Revenue Tiers' },
-      { title: 'Time-Series Engine', sub: 'SARIMA & Holt Forecasting' },
-      { title: 'Scenario Modeling', sub: 'Profitability Sensitivity Insights' }
-    ],
-    resultsAndFindings: [
-      'Identified top revenue-generating customer cohorts through RFM score segmentation.',
-      'Optimized inventory allocation recommendations using ABC demand matrixing and SARIMA time-series curves.'
-    ]
+    stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Statsmodels', 'Jupyter', 'Excel'],
+    github: 'https://github.com/23f3002138/BDM-Capstone-Data-Analysis',
+    accent: 'amber',
   },
   {
     id: 'cinema-forecasting',
-    number: '05',
     title: 'Cinema Audience Forecasting',
-    category: 'Data Science & ML',
-    subtitle: 'Kaggle Machine Learning Competition — Time-Series GBDT Visitor Prediction',
-    shortDescription: 'Machine learning forecasting system predicting theater audience attendance using booking trend dynamics, temporal lag variables, rolling statistics, and LightGBM / CatBoost ensembles.',
-    fullOverview: 'Developed for a Kaggle time-series forecasting competition, this project predicts cinema visitor turnout for given theaters and dates. By merging multi-source datasets (POS bookings, online visits, theater metadata, calendar features), the model captures temporal patterns and theater-level booking momentum using Gradient Boosted Decision Trees.',
-    problemStatement: 'Cinema attendance fluctuates significantly based on day-of-week, theater location, release schedules, and historical booking trends, making simple statistical averages inadequate.',
-    approach: 'Engineered lag features (7-day, 14-day, 28-day), rolling mean and standard deviation windows, booking velocity signals, and day-of-week indicators, followed by LightGBM and CatBoost model training.',
-    technologies: ['Python', 'LightGBM', 'CatBoost', 'Random Forest', 'Pandas', 'NumPy', 'Scikit-Learn', 'Google Colab', 'Kaggle'],
-    links: {
-      github: 'https://github.com/23f3002138/cinema-audience-forecasting',
-    },
-    badge: 'Kaggle ML Competition',
-    accentColor: 'rose',
-    metrics: [
-      { label: 'Leaderboard Score', value: '0.27 Kaggle Score' },
-      { label: 'Core Algorithms', value: 'LightGBM + CatBoost' },
-      { label: 'Feature Engineering', value: 'Lags + Rolling Windows' }
+    tagline: 'Kaggle competition: predict visitors per theatre per day',
+    category: 'Machine learning',
+    summary:
+      'Merges booking, theatre and calendar data from several sources and engineers lag, rolling-window and booking-trend features to forecast cinema attendance with gradient-boosted models.',
+    overview:
+      'Built for a Kaggle forecasting competition. Eight CSVs (online and POS bookings, visits, theatre metadata, ID mappings, calendar info) are cleaned and joined, then date, day-of-week, lag, rolling-statistic and theatre-level history features feed LightGBM, CatBoost and Random Forest models evaluated on the competition metric.',
+    features: [
+      { title: 'Multi-source merge', detail: 'Booking, visit, theatre and date tables joined into one time-series dataset.' },
+      { title: 'Temporal features', detail: 'Lag features, rolling statistics, booking trends and theatre-level history.' },
+      { title: 'Model comparison', detail: 'LightGBM, CatBoost and Random Forest tested against the leaderboard.' },
     ],
-    keyFeatures: [
-      {
-        title: 'Multi-Source Dataset Merging',
-        detail: 'Integrated POS booking logs, online visit records, theater identifiers, and date metadata into unified time-series tabular data.'
-      },
-      {
-        title: 'Temporal & Rolling Lag Feature Pipeline',
-        detail: 'Created rolling 7-day and 30-day visit window statistics, lag variables, day-of-week indicators, and theater historical signals.'
-      },
-      {
-        title: 'Gradient Boosting Ensemble (LightGBM & CatBoost)',
-        detail: 'Trained and tuned LightGBM and CatBoost regressors engineered to handle non-linear temporal interactions and sparse booking data.'
-      }
-    ],
-    architectureFlow: [
-      { title: 'Raw Ingestion', sub: 'POS Bookings & Online Visits CSVs' },
-      { title: 'Feature Pipeline', sub: 'Lag Variables & Rolling Statistics' },
-      { title: 'Model Training', sub: 'LightGBM & CatBoost Regressors' },
-      { title: 'Validation', sub: 'Time-Series Cross-Validation' },
-      { title: 'Leaderboard Score', sub: '0.27 Competition Evaluation' }
-    ],
-    resultsAndFindings: [
-      'Achieved a verified Kaggle leaderboard score of 0.27 using gradient boosting ensemble modeling.',
-      'Demonstrated that incorporating 7-day rolling statistics and booking momentum significantly reduced prediction RMSE.'
-    ]
+    stack: ['Python', 'Pandas', 'NumPy', 'LightGBM', 'CatBoost', 'scikit-learn', 'Matplotlib', 'Kaggle'],
+    highlight: { label: 'Leaderboard score', value: '0.27' },
+    github: 'https://github.com/23f3002138/cinema-audience-forecasting',
+    accent: 'rose',
   },
-  {
-    id: 'rehax-xr',
-    number: '06',
-    title: 'RehaX — Interactive XR Rehabilitation Technology',
-    category: 'Interactive / XR',
-    subtitle: 'Internship Project · Immersive Medical Rehabilitation System',
-    shortDescription: 'Interactive medical rehabilitation technology platform combining real-time motion tracking, bio-mechanical feedback loops, and interactive therapeutic exercise environments.',
-    fullOverview: 'RehaX is an internship project exploring interactive XR technology designed for physical therapy and medical rehabilitation. The system integrates intuitive physical movement tracking, bio-mechanical feedback visualization, and interactive exercises to enhance patient engagement and recovery tracking.',
-    problemStatement: 'Traditional physical rehabilitation exercises often suffer from low patient adherence due to repetitive routines and a lack of real-time movement accuracy feedback.',
-    approach: 'Engineered an interactive 3D virtual environment with responsive motion tracking algorithms that guide patients through therapeutic exercise regimens while capturing bio-mechanical trajectory data.',
-    technologies: ['XR Technology', 'Interactive 3D', 'Motion Tracking', 'Bio-mechanics', 'Real-Time Physics'],
-    links: {
-      isPrivate: true,
-      privateLabel: 'Private Project · Internship Project',
+];
+
+export const GROUP_PROJECT = {
+  title: 'SocioNeed: Society Management System',
+  course: 'Software Engineering course · team project',
+  summary:
+    'Full-stack society management app with role-based portals for residents, admins, service providers and security staff: notices, complaints, amenity bookings, visitors and maintenance.',
+  stack: ['Vue 3', 'Vite', 'Pinia', 'Flask', 'SQLAlchemy', 'JWT', 'SQLite', 'pytest', 'Google Gemini API'],
+  github: 'https://github.com/aggarwal-muskan/MAY2026-Team-006',
+  role: 'Testing and AI features',
+  contributions: [
+    {
+      title: 'Backend test suites',
+      detail:
+        'Wrote pytest suites for the Flask API: auth, units and societies, notices and events, complaints, bookings, visitors, and negative and boundary cases.',
     },
-    badge: 'Internship Project · Private',
-    accentColor: 'indigo',
-    privacyNote: 'Private repository — source code and internal repository details remain strictly confidential.',
-    keyFeatures: [
-      {
-        title: 'Real-Time Motion & Trajectory Tracking',
-        detail: 'Precision body movement tracking tailored for physical therapy joint angle monitoring.'
-      },
-      {
-        title: 'Bio-Feedback Visual Cues',
-        detail: 'Dynamic visual indicators guiding patients through target movement ranges with real-time accuracy scoring.'
-      },
-      {
-        title: 'Interactive Therapy Environment',
-        detail: 'Gamified physical exercise routines engineered to maximize patient adherence and motivation.'
-      }
-    ],
-    architectureFlow: [
-      { title: 'Motion Capture', sub: 'Sensor & Pose Signal Input' },
-      { title: 'Bio-Kinematic Engine', sub: 'Real-time Angle & Trajectory Math' },
-      { title: 'XR Interactive UI', sub: 'Immersive 3D Visual Feedback' },
-      { title: 'Progress Telemetry', sub: 'Session Compliance Metrics' }
-    ],
-    resultsAndFindings: [
-      'Developed responsive motion tracking routines tailored for physical rehabilitation exercises.',
-      'Created intuitive bio-feedback HUD elements for real-time trajectory guidance.'
-    ]
-  }
+    {
+      title: 'Edge-case and failure tests',
+      detail:
+        'Added tests for forgot-password, token lifecycle, slot edge cases, booking concurrency, complaint status transitions and database failure paths.',
+    },
+    {
+      title: '146-case API suite',
+      detail:
+        'Consolidated the tests into one API suite plus extended-coverage tests with a test-evidence generator, and fixed the API defects they exposed in auth, bookings, complaints, events, units and visitors.',
+    },
+    {
+      title: 'Gemini AI features',
+      detail:
+        'Built the Gemini service, prompt library and AI endpoints (notice drafting and summaries, translation, complaint priority classification, event planning, meeting minutes, rules Q&A, feedback analysis) with admin and resident UI and tests.',
+    },
+    {
+      title: 'Portal fixes',
+      detail: 'Fixed admin and resident portal UI: priority filter alignment, notice formatting, missing reactive state and button styles.',
+    },
+  ],
+};
+
+export const SKILLS: { group: string; items: string[] }[] = [
+  { group: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS'] },
+  { group: 'Web', items: ['Flask', 'Vue 3', 'Vuex / Pinia', 'Jinja2', 'REST APIs', 'JWT auth', 'Bootstrap', 'Next.js', 'Tailwind CSS'] },
+  { group: 'Data & ML', items: ['Pandas', 'NumPy', 'scikit-learn', 'LightGBM', 'CatBoost', 'Statsmodels', 'Matplotlib', 'Seaborn', 'Jupyter'] },
+  { group: 'Computer vision', items: ['MediaPipe Pose', 'OpenCV', 'Kinect V2', 'Joint-angle kinematics'] },
+  { group: 'Systems & tools', items: ['SQLAlchemy', 'SQLite', 'Celery', 'Redis', 'pytest', 'Git & GitHub', 'Gemini API'] },
 ];

@@ -1,96 +1,70 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Mail, ArrowUpRight, Send, Terminal } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { useState } from 'react';
+import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
+import { GithubIcon } from './Icons';
+import Reveal from './Reveal';
+
+const EMAIL = '23f3002138@ds.study.iitm.ac.in';
 
 export default function ContactSection() {
-  const email = '23f3002138@ds.study.iitm.ac.in';
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0d14] relative border-t border-white/5">
-      <div className="max-w-5xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-6"
-        >
-          <Mail className="w-3.5 h-3.5" />
-          <span>GET IN TOUCH</span>
-        </motion.div>
+    <section id="contact" className="px-5 py-24 sm:py-36">
+      <div className="max-w-3xl mx-auto text-center">
+        <Reveal>
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">Contact</p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="text-4xl sm:text-6xl font-bold tracking-tight">
+            Let&apos;s <span className="text-gradient">talk</span>.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-5 text-muted text-lg leading-relaxed">
+            Open to internships, project collaborations and questions about any of the work above.
+          </p>
+        </Reveal>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6"
-        >
-          Let&apos;s Build Engineering &amp; Data Solutions Together
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          Whether you have questions about software architecture, machine learning models, data analytics capstone research, or potential technical collaboration, feel free to reach out.
-        </motion.p>
-
-        {/* Verified Email CTA Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="inline-flex flex-col sm:flex-row items-center gap-4 p-4 sm:p-6 rounded-2xl bg-zinc-900/80 border border-cyan-500/30 shadow-2xl backdrop-blur-md mb-12"
-        >
-          <div className="flex items-center gap-3 text-left">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <Mail className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-xs text-zinc-400 font-mono block">Direct Student Email</span>
-              <span className="text-sm sm:text-base font-bold text-white font-mono">{email}</span>
-            </div>
+        <Reveal delay={0.15}>
+          <div className="mt-10 inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-3xl sm:rounded-full border border-line bg-card max-w-full">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-accent to-accent-2"
+            >
+              <Mail className="w-4 h-4" /> Email me
+            </a>
+            <button
+              onClick={copy}
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-sm font-mono text-muted hover:text-fg transition-colors break-all"
+              aria-label="Copy email address"
+            >
+              {copied ? <Check className="w-4 h-4 text-emerald-500 shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
+              {copied ? 'Copied!' : EMAIL}
+            </button>
           </div>
+        </Reveal>
 
-          <a
-            href={`mailto:${email}`}
-            className="px-5 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white transition-all shadow-lg flex items-center gap-2"
-          >
-            <span>Send Email</span>
-            <Send className="w-3.5 h-3.5" />
-          </a>
-        </motion.div>
-
-        {/* Social Links */}
-        <div className="flex items-center justify-center gap-6 pt-6 border-t border-white/10">
-          <a
-            href="https://github.com/23f3002138"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-cyan-400 transition-colors"
-          >
-            <GithubIcon className="w-4 h-4" />
-            <span>GitHub (23f3002138)</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-blue-400 transition-colors"
-          >
-            <LinkedinIcon className="w-4 h-4" />
-            <span>LinkedIn</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
+        <Reveal delay={0.2}>
+          <div className="mt-10 flex justify-center">
+            <a
+              href="https://github.com/23f3002138"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-mono text-muted hover:text-accent transition-colors"
+            >
+              <GithubIcon className="w-4 h-4" /> github.com/23f3002138 <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

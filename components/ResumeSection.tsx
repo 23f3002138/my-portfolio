@@ -1,69 +1,56 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { FileText, Download, Eye, CheckCircle2, GraduationCap, Briefcase, Award } from 'lucide-react';
+import { FileText, Download, Clock } from 'lucide-react';
+import Reveal from './Reveal';
+
+// To publish the resume: put the PDF at public/resume.pdf and set this to true.
+const RESUME_AVAILABLE = false;
+const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const RESUME_URL = `${base}/resume.pdf`;
 
 export default function ResumeSection() {
   return (
-    <section id="resume" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#07090e] relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto">
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-zinc-900/90 via-zinc-950 to-zinc-900/90 border border-white/10 shadow-2xl relative overflow-hidden backdrop-blur-xl">
-          {/* Subtle Accent Glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-4">
-                <FileText className="w-3.5 h-3.5" />
-                <span>CURRICULUM VITAE</span>
+    <section id="resume" className="px-5 py-24 sm:py-32 bg-bg-alt border-y border-line">
+      <div className="max-w-6xl mx-auto">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-card p-8 sm:p-12">
+            <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-accent/15 blur-3xl pointer-events-none" />
+            <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="max-w-xl">
+                <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">Resume</p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">The one-page version</h2>
+                <p className="mt-4 text-muted leading-relaxed">
+                  Education, projects and skills on a single page, for recruiters and applications.
+                </p>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-                Professional Resume &amp; Technical Qualifications
-              </h2>
-              <p className="text-zinc-300 text-base leading-relaxed mb-6">
-                Comprehensive summary of academic background at IIT Madras, full-stack software architecture, data analytics capstone projects, machine learning achievements, and technical expertise.
-              </p>
 
-              {/* Quick Resume Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
-                  <GraduationCap className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                  <span>IIT Madras BS</span>
+              {RESUME_AVAILABLE ? (
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={RESUME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-accent to-accent-2"
+                  >
+                    <FileText className="w-4 h-4" /> View resume
+                  </a>
+                  <a
+                    href={RESUME_URL}
+                    download="Yaswanth_Vaddi_Resume.pdf"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-sm border border-line hover:border-accent/60"
+                  >
+                    <Download className="w-4 h-4 text-accent" /> Download PDF
+                  </a>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
-                  <Briefcase className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>Software Systems</span>
+              ) : (
+                <div className="inline-flex items-center gap-3 px-5 py-4 rounded-2xl border border-dashed border-line text-muted">
+                  <Clock className="w-5 h-5 text-accent" />
+                  <span className="text-sm">Resume coming soon. Meanwhile, reach out below.</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
-                  <Award className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                  <span>Kaggle &amp; Data Science</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Resume Action CTAs */}
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-4 w-full lg:w-auto">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-xl shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 text-center"
-              >
-                <Eye className="w-4 h-4" />
-                <span>View Resume</span>
-              </a>
-
-              <a
-                href="/resume.pdf"
-                download="Yaswanth_Vaddi_Resume.pdf"
-                className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 hover:text-white transition-all flex items-center justify-center gap-2 text-center"
-              >
-                <Download className="w-4 h-4 text-cyan-400" />
-                <span>Download Resume</span>
-              </a>
+              )}
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
