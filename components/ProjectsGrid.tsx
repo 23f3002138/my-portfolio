@@ -20,7 +20,7 @@ export default function ProjectsGrid() {
               Things I have worked on
             </>
           }
-          intro="Open a project to see what I built and how. The web apps have live demos; for the others the code and reports are on GitHub."
+          intro="Open a project to see what I built and how. The web apps have a live demo inside; the code and reports are on GitHub."
         />
         <div className="grid md:grid-cols-2 gap-5">
           {PROJECTS.map((p, i) => (
