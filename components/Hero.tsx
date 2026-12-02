@@ -6,7 +6,7 @@ import { ArrowRight, FileText } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import BlueprintWords from './BlueprintWords';
 
-const WORDS = ['Mechanical Engineering', 'Data Science', 'Full-Stack Apps', 'Machine Learning', 'Computer Vision'];
+const WORDS = ['Mechanical Design', 'Data Science', 'Full-Stack Apps', 'Machine Learning', 'Computer Vision'];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Buttons lean gently toward the cursor.
@@ -88,7 +88,7 @@ export default function Hero() {
         />
 
         <motion.div {...item(1)} className="mt-6 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">What I enjoy working on</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">Interested in</p>
           <BlueprintWords words={WORDS} />
         </motion.div>
 

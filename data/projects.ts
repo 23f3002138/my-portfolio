@@ -184,5 +184,6 @@ export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'Web', items: ['Flask', 'Vue 3', 'Vuex / Pinia', 'Jinja2', 'REST APIs', 'JWT auth', 'Bootstrap', 'Next.js', 'Tailwind CSS'] },
   { group: 'Data & ML', items: ['Pandas', 'NumPy', 'scikit-learn', 'LightGBM', 'CatBoost', 'Statsmodels', 'Matplotlib', 'Seaborn', 'Jupyter'] },
   { group: 'Computer vision', items: ['MediaPipe Pose', 'OpenCV', 'Kinect V2', 'Joint-angle kinematics'] },
+  { group: 'Mechanical design', items: ['AutoCAD', 'ANSYS'] },
   { group: 'Systems & tools', items: ['SQLAlchemy', 'SQLite', 'Celery', 'Redis', 'pytest', 'Git & GitHub', 'Gemini API'] },
 ];

@@ -17,7 +17,7 @@ export default function About() {
               Tools I have used
             </>
           }
-          intro="Tools I have used in the projects on this page."
+          intro="Software and tools I have worked with."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SKILLS.map((g, gi) => (
