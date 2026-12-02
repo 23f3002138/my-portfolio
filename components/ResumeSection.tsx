@@ -2,6 +2,7 @@
 
 import { FileText, Download, Clock } from 'lucide-react';
 import Reveal from './Reveal';
+import DecodeText from './DecodeText';
 
 // To publish the resume: put the PDF at public/resume.pdf and set this to true.
 const RESUME_AVAILABLE = false;
@@ -17,7 +18,7 @@ export default function ResumeSection() {
             <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-accent/15 blur-3xl pointer-events-none" />
             <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-xl">
-                <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3">Resume</p>
+                <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-3"><DecodeText text="Resume" /></p>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">My resume</h2>
                 <p className="mt-4 text-muted leading-relaxed">
                   My education, projects and skills on one page.

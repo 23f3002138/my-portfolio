@@ -25,7 +25,8 @@ export default function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: (index % 2) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group h-full flex flex-col rounded-2xl border border-line bg-card p-6 hover:border-accent/40 transition-colors"
+      onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--gx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--gy", `${e.clientY - r.top}px`); }}
+      className="bp-card group h-full flex flex-col rounded-2xl border border-line bg-card p-6 hover:border-accent/40 transition-colors"
     >
       <p className={`text-xs font-mono ${a.text}`}>{project.category}</p>
       <h3 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h3>

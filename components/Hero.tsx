@@ -5,9 +5,9 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { ArrowRight, FileText } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import HeroCanvas from './HeroCanvas';
-import ParticleWords from './ParticleWords';
+import BlueprintWords from './BlueprintWords';
 
-const WORDS = ['Data Science', 'Full-Stack Apps', 'Machine Learning', 'Computer Vision', 'Problem Solving'];
+const WORDS = ['Mechanical Engineering', 'Data Science', 'Full-Stack Apps', 'Machine Learning', 'Computer Vision'];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Buttons lean gently toward the cursor.
@@ -91,7 +91,7 @@ export default function Hero() {
 
         <motion.div {...item(1)} className="mt-6 max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-1">I work on</p>
-          <ParticleWords words={WORDS} />
+          <BlueprintWords words={WORDS} />
         </motion.div>
 
         <motion.p {...item(1.1)} className="mt-6 max-w-2xl text-lg sm:text-xl text-muted leading-relaxed">

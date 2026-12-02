@@ -2,6 +2,7 @@
 
 import { MILESTONES } from '@/data/achievements';
 import Reveal from './Reveal';
+import DecodeText from './DecodeText';
 
 // Education, shown as a compact row of cards.
 export default function AchievementsTimeline() {
@@ -9,7 +10,7 @@ export default function AchievementsTimeline() {
     <section id="journey" className="px-5 pb-24 sm:pb-32">
       <div className="max-w-6xl mx-auto">
         <Reveal>
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-6">Education</p>
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-6"><DecodeText text="Education" /></p>
         </Reveal>
         <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-4">
           {MILESTONES.map((m, i) => (
