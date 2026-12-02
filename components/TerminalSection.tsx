@@ -60,7 +60,7 @@ function run(cmdRaw: string): Line[] | 'clear' {
   }
 }
 
-const INTRO = ['whoami', 'cat education.txt', 'ls projects/'];
+const INTRO = ['help', 'whoami'];
 
 export default function TerminalSection() {
   const [lines, setLines] = useState<Line[]>([{ kind: 'dim', text: 'Last login: today on ttys001' }]);
@@ -99,7 +99,7 @@ export default function TerminalSection() {
         await sleep(500);
       }
       if (!cancelled) {
-        setLines((l) => [...l, { kind: 'dim', text: "Your turn — type 'help' and press Enter." }]);
+        setLines((l) => [...l, { kind: 'dim', text: 'Your turn: type any command from the list and press Enter.' }]);
         setReady(true);
       }
     };
